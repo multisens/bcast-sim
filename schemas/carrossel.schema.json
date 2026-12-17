@@ -1,0 +1,145 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "signalingCyclePeriod": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Period, in ms, at which the SLS of the service passes in the carousel"
+        },
+        "cycleEpoch": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Instant, ISO 8601, from which the passes are counted"
+        },
+        "flows": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "tsi": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295,
+                        "description": "Number of the flow, unique in the service; avoid 0, the SLS channel in ROUTE"
+                    },
+                    "cyclePeriod": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "description": "Duration of one loop of the flow, in ms; the files split it in equal slices"
+                    },
+                    "maxExpiresDelta": {
+                        "description": "Seconds, from the start of its pass, a file stays valid; never expires if absent",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                    },
+                    "appContextIdList": {
+                        "description": "appContextId of the applications the files of the flow belong to",
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "pattern": "^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:\\S+$"
+                        }
+                    },
+                    "filterCodes": {
+                        "description": "Filter codes of the flow",
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    },
+                    "fileTemplate": {
+                        "description": "Video and audio flows only: path of the segments, with $TOI$ for the number",
+                        "type": "string",
+                        "pattern": "^(?![/.])(?!.*(^|\\/)\\.\\.(\\/|$))[^\\s?#]+$"
+                    },
+                    "files": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "contentLocation": {
+                                    "type": "string",
+                                    "pattern": "^(?![/.])(?!.*(^|\\/)\\.\\.(\\/|$))[^\\s?#]+$",
+                                    "description": "Path of the file in arquivos/; with multipart/related, a folder that becomes an entry package"
+                                },
+                                "contentType": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Media type of the file; multipart/related for an entry package"
+                                },
+                                "contentLength": {
+                                    "description": "Size in bytes; the size of the file if absent",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                },
+                                "appContextIdList": {
+                                    "description": "appContextId of the applications the file belongs to",
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "pattern": "^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:\\S+$"
+                                    }
+                                },
+                                "filterCodes": {
+                                    "description": "Filter codes of the file",
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 4294967295
+                                    }
+                                },
+                                "order": {
+                                    "description": "Position of the file in the loop; the position in the list if absent",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                },
+                                "lastModified": {
+                                    "description": "Last modification, ISO 8601; cycleEpoch if absent",
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                            },
+                            "required": [
+                                "contentLocation",
+                                "contentType"
+                            ],
+                            "additionalProperties": false
+                        },
+                        "description": "Files of the flow; with fileTemplate, only the initialization segment"
+                    }
+                },
+                "required": [
+                    "tsi",
+                    "cyclePeriod",
+                    "files"
+                ],
+                "additionalProperties": false
+            },
+            "description": "Flows of the carousel"
+        }
+    },
+    "required": [
+        "signalingCyclePeriod",
+        "cycleEpoch",
+        "flows"
+    ],
+    "additionalProperties": false,
+    "description": "Broadcast carousel: servicos/{serviceId}/carrossel.json"
+}

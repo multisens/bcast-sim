@@ -1,0 +1,143 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "appContextId": {
+                "type": "string",
+                "pattern": "^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:\\S+$",
+                "description": "Application context, a URN: the origin the application runs in and its cache area; keep it stable"
+            },
+            "appType": {
+                "type": "string",
+                "enum": [
+                    "TV30-Ginga-HTML5",
+                    "TV30-Ginga-NCL"
+                ],
+                "description": "Runtime environment of the application"
+            },
+            "appId": {
+                "type": "string",
+                "pattern": "^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:\\S+$",
+                "description": "Application identifier, a URN; keep it stable"
+            },
+            "appName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "description": "Name of the application, up to 20 characters"
+            },
+            "controlCode": {
+                "description": "What the receiver does with the application; AUTOSTART if absent",
+                "type": "string",
+                "enum": [
+                    "AUTOSTART",
+                    "PRESENT",
+                    "STORED_AUTOSTART",
+                    "STORED_PRESENT",
+                    "DESTROY",
+                    "KILL",
+                    "STORED_REMOVE"
+                ]
+            },
+            "bbandEntryPointUrl": {
+                "description": "Entry point of the application on its server, for broadband delivery",
+                "type": "string",
+                "format": "uri"
+            },
+            "bcastEntryPackageUrl": {
+                "description": "Entry package: a contentLocation of the carousel, in a flow of lctTSIRef",
+                "type": "string",
+                "pattern": "^(?![/.])(?!.*(^|\\/)\\.\\.(\\/|$))[^\\s?#]+$"
+            },
+            "bcastEntryPointUrl": {
+                "description": "Entry document inside the package, without a leading /",
+                "type": "string",
+                "pattern": "^(?![/.])(?!.*(^|\\/)\\.\\.(\\/|$))[^\\s?#]+$"
+            },
+            "lctTSIRef": {
+                "description": "tsi of the carousel flows that carry the files of the application",
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                }
+            },
+            "validFrom": {
+                "description": "Start of validity, ISO 8601; the application is launched only within validity",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "validUntil": {
+                "description": "End of validity, ISO 8601; a running application ends at it",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "clearAppContextCacheDate": {
+                "description": "ISO 8601; cached files of the context last modified before it are removed",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "appIcon": {
+                "description": "Icon of the application: SVG of up to 16 kB, path relative to the service folder",
+                "type": "string",
+                "pattern": "^(?![/.])(?!.*(^|\\/)\\.\\.(\\/|$))[A-Za-z0-9._/-]+$"
+            },
+            "targetApplication": {
+                "description": "Accepted and ignored",
+                "type": "object",
+                "properties": {
+                    "displayName": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "filter": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "scheme": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "host": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "path": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "scheme"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "displayName",
+                    "filter"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "required": [
+            "appContextId",
+            "appType",
+            "appId",
+            "appName"
+        ],
+        "additionalProperties": false
+    },
+    "description": "Applications of the service, one per entry of the BALD: servicos/{serviceId}/aplicacao.json"
+}

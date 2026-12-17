@@ -10,6 +10,8 @@
         "start": "node dist/server.js",
         "dev": "ts-node src/server.ts",
         "prepare-content": "ts-node src/prepare/cli.ts",
+        "validate": "ts-node src/validate/cli.ts",
+        "export-schemas": "ts-node src/validate/export-schemas.ts",
         "test": "node --require ts-node/register --test 'test/**/*.test.ts'"
     },
     "dependencies": {

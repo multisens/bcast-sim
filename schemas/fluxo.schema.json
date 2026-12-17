@@ -1,0 +1,162 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "streamId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "description": "Stream identifier, unique in the emission folder; the same as the file name and the segment folder"
+        },
+        "availabilityStartTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Start of the live timeline, ISO 8601; a new one is needed to replace the segments"
+        },
+        "segmentCount": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Number of media segments in one loop"
+        },
+        "segmentTemplate": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]*%0?\\d*d[A-Za-z0-9._-]*$",
+            "description": "File name of the segments, with a printf number, such as seg-%06d.m4s"
+        },
+        "initSegment": {
+            "type": "string",
+            "pattern": "^(?!\\/)(?!.*(^|\\/)\\.\\.(\\/|$))[A-Za-z0-9._/-]+$",
+            "description": "File name of the initialization segment"
+        },
+        "nominalDuration": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Duration of a segment, in seconds"
+        },
+        "segmentDurations": {
+            "type": "array",
+            "items": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+            },
+            "description": "Duration of each segment, in timescale units; segmentCount entries"
+        },
+        "timescale": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Units per second of the media timeline"
+        },
+        "lapDuration": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Duration of the loop, in timescale units: segmentCount × nominalDuration × timescale"
+        },
+        "windowSize": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Segments in the live window"
+        },
+        "representation": {
+            "type": "object",
+            "properties": {
+                "mimeType": {
+                    "type": "string",
+                    "enum": [
+                        "video/mp4",
+                        "audio/mp4"
+                    ],
+                    "description": "Media type of the segments"
+                },
+                "codecs": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Codec string (RFC 6381), such as avc1.64001f or mp4a.40.2"
+                },
+                "bandwidth": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Peak bit rate, in bits per second"
+                },
+                "width": {
+                    "description": "Video only: width in pixels",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                },
+                "height": {
+                    "description": "Video only: height in pixels",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                },
+                "frameRate": {
+                    "description": "Video only: frames per second, an integer or a fraction such as 30000/1001",
+                    "type": "string",
+                    "pattern": "^\\d+(\\/\\d+)?$"
+                },
+                "audioSamplingRate": {
+                    "description": "Audio only: samples per second",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                }
+            },
+            "required": [
+                "mimeType",
+                "codecs",
+                "bandwidth"
+            ],
+            "additionalProperties": false,
+            "description": "Media of the stream, as the MPD and the HLS playlist announce it"
+        },
+        "componentTag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Component tag of the stream in the MPD"
+        },
+        "audioStreamId": {
+            "description": "Video only: streamId of the audio stream that goes with it",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "manifest": {
+            "description": "Ready-made manifests served in place of the generated ones",
+            "type": "object",
+            "properties": {
+                "mpd": {
+                    "description": "Ready-made MPD, path relative to the service folder",
+                    "type": "string",
+                    "pattern": "^(?!\\/)(?!.*(^|\\/)\\.\\.(\\/|$))[A-Za-z0-9._/-]+$"
+                },
+                "hls": {
+                    "description": "Ready-made HLS playlist, path relative to the service folder",
+                    "type": "string",
+                    "pattern": "^(?!\\/)(?!.*(^|\\/)\\.\\.(\\/|$))[A-Za-z0-9._/-]+$"
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "required": [
+        "streamId",
+        "availabilityStartTime",
+        "segmentCount",
+        "segmentTemplate",
+        "initSegment",
+        "nominalDuration",
+        "segmentDurations",
+        "timescale",
+        "lapDuration",
+        "windowSize",
+        "representation",
+        "componentTag"
+    ],
+    "additionalProperties": false,
+    "description": "Stream: servicos/{serviceId}/fluxos/{streamId}.json"
+}

@@ -1,0 +1,237 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "type": "string",
+            "pattern": "^PRRD-1\\.0-\\S+-\\S+$"
+        },
+        "piiProcessing": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "privacyNotice": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "language": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "broadcastNotice": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "deliveryUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "initialDisclaimer": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "purposes": {
+                        "type": "object",
+                        "properties": {
+                            "purpose": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "lawfulBasis": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "value": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "piiInformation": {
+                                            "type": "object",
+                                            "properties": {
+                                                "pii": {
+                                                    "minItems": 1,
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "minLength": 1
+                                                            },
+                                                            "optional": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "minLength": 1
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "optional",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                },
+                                                "piiControllers": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "partyId": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "minLength": 1
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "partyId"
+                                                    ],
+                                                    "additionalProperties": false
+                                                },
+                                                "storageLocations": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Z]{2}(,[A-Z]{2})*$"
+                                                },
+                                                "retentionPeriod": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                },
+                                                "jurisdiction": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Z]{2}$"
+                                                },
+                                                "recipientThirdParties": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "partyId": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "minLength": 1
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "partyId"
+                                                    ],
+                                                    "additionalProperties": false
+                                                },
+                                                "withdrawalMethod": {
+                                                    "type": "string",
+                                                    "const": "TV30AoP-privacyManager"
+                                                },
+                                                "authorityParty": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                }
+                                            },
+                                            "required": [
+                                                "pii",
+                                                "piiControllers",
+                                                "storageLocations",
+                                                "retentionPeriod",
+                                                "jurisdiction",
+                                                "recipientThirdParties",
+                                                "withdrawalMethod",
+                                                "authorityParty"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "type",
+                                        "lawfulBasis",
+                                        "value",
+                                        "piiInformation"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "purpose"
+                        ],
+                        "additionalProperties": false
+                    }
+                },
+                "required": [
+                    "privacyNotice",
+                    "language",
+                    "broadcastNotice",
+                    "deliveryUrl",
+                    "initialDisclaimer",
+                    "purposes"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "partyIdentification": {
+            "type": "object",
+            "properties": {
+                "party": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "type": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "partyName": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "partyAddress": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "partyContact": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "type",
+                            "partyName",
+                            "partyAddress",
+                            "partyContact"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "required": [
+                "party"
+            ],
+            "additionalProperties": false
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "piiProcessing",
+        "partyIdentification"
+    ],
+    "additionalProperties": false,
+    "description": "Privacy Requirements Declaration (PRRD): servicos/{serviceId}/privacidade.json"
+}

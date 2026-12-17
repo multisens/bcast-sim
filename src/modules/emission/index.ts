@@ -10,6 +10,10 @@ import {
 // the streams, whenever a file under the emission directory changes.
 
 export { EmissionBases } from './build';
+export {
+    applicationDeclarationSchema, carouselDeclarationSchema, channelDeclarationSchema, privacyDeclarationSchema,
+    serviceDeclarationSchema,
+} from './declarations';
 export { EntryPackage, buildEntryPackage } from './entry-package';
 export * from './fragments';
 export {

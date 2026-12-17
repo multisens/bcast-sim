@@ -23,7 +23,12 @@ export function getStream(streamId: string): LoadedStream | undefined {
 
 // Sorted by streamId.
 export function streamsOfService(serviceId: string): LoadedStream[] {
-    return [...streams.values()]
+    return streamsOf(streams, serviceId);
+}
+
+// The streams of one service in a set of loaded streams, sorted by streamId.
+export function streamsOf(loaded: Map<string, LoadedStream>, serviceId: string): LoadedStream[] {
+    return [...loaded.values()]
         .filter((stream) => stream.serviceId === serviceId)
         .sort((one, other) => one.declaration.streamId.localeCompare(other.declaration.streamId));
 }
