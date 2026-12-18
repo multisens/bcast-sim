@@ -1,0 +1,14 @@
+[
+    {
+        "appContextId": "urn:sbtvd:app:1004:ncl",
+        "appType": "TV30-Ginga-NCL",
+        "appId": "urn:sbtvd:app:1004:ncl",
+        "appName": "Exemplo NCL",
+        "controlCode": "AUTOSTART",
+        "bcastEntryPackageUrl": "app.pkg",
+        "bcastEntryPointUrl": "main.ncl",
+        "lctTSIRef": [
+            10
+        ]
+    }
+]

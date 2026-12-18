@@ -18,7 +18,7 @@ test('the example emission folder has no refusals', () => {
     const validation = validateEmission(EXAMPLE_DIR);
     assert.deepEqual(validation.refusals, []);
     assert.deepEqual(validation.channels, [10]);
-    assert.deepEqual(validation.services, [1001, 1002, 1003]);
+    assert.deepEqual(validation.services, [1001, 1002, 1003, 1004]);
 });
 
 test('an unknown field in a channel declaration is refused', () => {

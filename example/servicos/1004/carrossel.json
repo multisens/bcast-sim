@@ -1,0 +1,39 @@
+{
+    "signalingCyclePeriod": 3000,
+    "cycleEpoch": "2026-01-01T00:00:00Z",
+    "flows": [
+        {
+            "tsi": 10,
+            "cyclePeriod": 10000,
+            "maxExpiresDelta": 120,
+            "files": [
+                {
+                    "contentLocation": "app.pkg",
+                    "contentType": "multipart/related"
+                }
+            ]
+        },
+        {
+            "tsi": 12,
+            "cyclePeriod": 1000,
+            "fileTemplate": "live/ncl-video/seg/$TOI$.m4s",
+            "files": [
+                {
+                    "contentLocation": "live/ncl-video/init.mp4",
+                    "contentType": "video/mp4"
+                }
+            ]
+        },
+        {
+            "tsi": 14,
+            "cyclePeriod": 1000,
+            "fileTemplate": "live/ncl-audio/seg/$TOI$.m4s",
+            "files": [
+                {
+                    "contentLocation": "live/ncl-audio/init.mp4",
+                    "contentType": "audio/mp4"
+                }
+            ]
+        }
+    ]
+}
