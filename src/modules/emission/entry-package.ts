@@ -20,6 +20,14 @@ type PackagePart = {
 
 export const PACKAGE_TYPE = 'multipart/related';
 
+// The NCL media types by file extension, which mime-types does not give
+// (ABNT NBR 25608, A.3.5, Table A.20).
+const NCL_MEDIA_TYPES: Record<string, string> = {
+    ncl: 'application/x-ginga-NCL',
+    lua: 'application/x-ginga-NCLua',
+    ncl360: 'application/x-ncl360',
+};
+
 const BOUNDARY_PREFIX = 'pkg-';
 const BOUNDARY_HASH_LENGTH = 16;
 const CRLF = '\r\n';
@@ -32,7 +40,7 @@ export function packageLocations(dir: string): string[] {
         throw new Error(`entry package folder ${dir} has no file`);
     }
     for (const location of locations) {
-        if (mime.lookup(location) === false) {
+        if (mediaTypeOf(location) === false) {
             throw new Error(`entry package file '${location}' has no media type for its extension`);
         }
     }
@@ -44,7 +52,7 @@ export function packageLocations(dir: string): string[] {
 export function buildEntryPackage(dir: string): EntryPackage {
     const parts: PackagePart[] = packageLocations(dir).map((location) => ({
         location,
-        contentType: String(mime.lookup(location)),
+        contentType: String(mediaTypeOf(location)),
         body: fs.readFileSync(path.join(dir, location)),
     }));
     const boundary = boundaryOf(parts);
@@ -76,6 +84,12 @@ function boundaryOf(parts: PackagePart[]): string {
         digest.update(part.body);
     }
     return `${BOUNDARY_PREFIX}${digest.digest('hex').slice(0, BOUNDARY_HASH_LENGTH)}`;
+}
+
+// The media type of a file by its extension; false when it has none.
+function mediaTypeOf(location: string): string | false {
+    const extension = path.extname(location).slice(1).toLowerCase();
+    return NCL_MEDIA_TYPES[extension] ?? mime.lookup(location);
 }
 
 function listFiles(dir: string, prefix: string): string[] {

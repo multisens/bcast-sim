@@ -34,6 +34,20 @@ test('an entry package is the files of its folder, a part per file with a relati
     assert.deepEqual(buildEntryPackage(dir).body, built.body);
 });
 
+test('the NCL files of an entry package have the media types of NCL (ABNT NBR 25608, A.3.5, Table A.20)', () => {
+    const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pkg-')), PACKAGE_LOCATION);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'main.ncl'), '<ncl/>');
+    fs.writeFileSync(path.join(dir, 'clock.lua'), 'return 1');
+    fs.writeFileSync(path.join(dir, 'museum.ncl360'), '<ncl360/>');
+
+    const built = buildEntryPackage(dir);
+    const text = built.body.toString('latin1');
+    assert.match(text, /Content-Type: application\/x-ginga-NCLua\r\nContent-Location: clock\.lua/);
+    assert.match(text, /Content-Type: application\/x-ginga-NCL\r\nContent-Location: main\.ncl/);
+    assert.match(text, /Content-Type: application\/x-ncl360\r\nContent-Location: museum\.ncl360/);
+});
+
 test('a carousel entry package must be a folder with files', () => {
     const emissionDir = writeEmission();
     const serviceDir = serviceDirOf(emissionDir);
