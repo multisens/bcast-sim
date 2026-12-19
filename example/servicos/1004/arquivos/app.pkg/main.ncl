@@ -20,6 +20,12 @@
                 <simpleCondition role="onSelection" key="$key"/>
                 <simpleAction role="start"/>
             </causalConnector>
+            <causalConnector id="onKeySelectionSet">
+                <connectorParam name="key"/>
+                <connectorParam name="var"/>
+                <simpleCondition role="onSelection" key="$key"/>
+                <simpleAction role="set" value="$var"/>
+            </causalConnector>
         </connectorBase>
     </head>
     <body>
@@ -40,6 +46,45 @@
                 <bindParam name="key" value="GREEN"/>
             </bind>
             <bind role="start" component="caption"/>
+        </link>
+        <media id="remote" src="media/panel.svg">
+            <property name="device" value="ncl-360-vr"/>
+            <property name="width" value="50%"/>
+        </media>
+        <effect id="wind" type="WindType">
+            <property name="intensityValue" value="5"/>
+        </effect>
+        <link id="startRemote" xconnector="onKeySelectionStart">
+            <bind role="onSelection" component="panel">
+                <bindParam name="key" value="BLUE"/>
+            </bind>
+            <bind role="start" component="remote"/>
+        </link>
+        <link id="startWind" xconnector="onKeySelectionStart">
+            <bind role="onSelection" component="panel">
+                <bindParam name="key" value="BLUE"/>
+            </bind>
+            <bind role="start" component="wind"/>
+        </link>
+        <link id="strongerWind" xconnector="onKeySelectionSet">
+            <bind role="onSelection" component="panel">
+                <bindParam name="key" value="GREEN"/>
+            </bind>
+            <bind role="set" component="wind" interface="intensityValue">
+                <bindParam name="var" value="8"/>
+            </bind>
+        </link>
+        <link id="stopRemote" xconnector="onKeySelectionStop">
+            <bind role="onSelection" component="panel">
+                <bindParam name="key" value="YELLOW"/>
+            </bind>
+            <bind role="stop" component="remote"/>
+        </link>
+        <link id="stopWind" xconnector="onKeySelectionStop">
+            <bind role="onSelection" component="panel">
+                <bindParam name="key" value="YELLOW"/>
+            </bind>
+            <bind role="stop" component="wind"/>
         </link>
     </body>
 </ncl>
